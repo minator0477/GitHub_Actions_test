@@ -1,0 +1,22 @@
+name: notify-discord
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify Discord
+        run: |
+          curl -H "Content-Type: application/json" \
+               -X POST \
+               -d '{
+                 "content": "🔔 トリガーが発火しました",
+                 "embeds": [{
+                   "title": "GitHub Actions",
+                   "description": "repo: ${{ github.repository }}\nrun: ${{ github.run_id }}",
+                   "color": 5814783
+                 }]
+               }' \
+               "${{ secrets.DISCORD_WEBHOOK }}"
